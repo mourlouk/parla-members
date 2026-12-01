@@ -1,0 +1,9 @@
+# Only public/ is for the web. If this folder ever ends up inside a web root,
+# nothing in it (settings, code, logs) may be read. public/.htaccess takes over in public/.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^ - [F]
+</IfModule>
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>

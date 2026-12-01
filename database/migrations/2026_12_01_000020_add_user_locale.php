@@ -1,0 +1,23 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    // The users table may be shared with another Parla site that has added it already
+    public function up(): void
+    {
+        if (!Schema::hasColumn('users', 'locale')) {
+            Schema::table('users', fn (Blueprint $table) => $table->string('locale', 5)->nullable());
+        }
+    }
+
+    public function down(): void
+    {
+        if (Schema::hasColumn('users', 'locale')) {
+            Schema::table('users', fn (Blueprint $table) => $table->dropColumn('locale'));
+        }
+    }
+};
