@@ -14,7 +14,7 @@ return new class extends Migration {
             $table->foreignId('user_id')->unique()->constrained()->cascadeOnDelete();
             $table->uuid('member_ref')->unique(); // what other services know a member by
             $table->unsignedSmallInteger('birth_year')->nullable();
-            $table->string('gender', 10)->nullable();   // male|female|other
+            $table->string('gender', 10)->nullable();   // male|female
             $table->string('language', 5)->nullable();
             $table->string('country', 2)->nullable();
             $table->string('city', 80)->nullable();

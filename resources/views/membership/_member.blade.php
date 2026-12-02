@@ -4,7 +4,7 @@
         <h2 class="text-lg font-semibold text-slate-900">{{ __('Your profile') }}</h2>
         <p class="mt-1 text-sm text-slate-600">{{ __('Used for matching and communities. Other members never see your name or email. Parla is for adults only.') }}</p>
 
-        @if($errors->hasAny(['birth_year', 'gender', 'language', 'country', 'city']))
+        @if($errors->hasAny(['birth_year', 'gender', 'language', 'country']))
             <p class="mt-3 text-sm text-red-600">{{ $errors->first() }}</p>
         @endif
 
@@ -31,9 +31,6 @@
             </label>
             <label>{{ __('Country (2 letters)') }}
                 <input name="country" maxlength="2" value="{{ old('country', $profile?->country) }}" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2">
-            </label>
-            <label class="sm:col-span-2">{{ __('City') }}
-                <input name="city" maxlength="80" value="{{ old('city', $profile?->city) }}" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2">
             </label>
             <button class="sm:col-span-2 rounded-lg bg-indigo-600 px-4 py-2 font-semibold text-white hover:bg-indigo-700">{{ __('Save profile') }}</button>
         </form>

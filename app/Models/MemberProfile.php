@@ -9,13 +9,14 @@ use Illuminate\Validation\Rule;
 
 class MemberProfile extends Model
 {
-    public const GENDERS = ['male' => 'Male', 'female' => 'Female', 'other' => 'Other'];
+    /** As the app offers them */
+    public const GENDERS = ['male' => 'Male', 'female' => 'Female'];
 
     public const LANGUAGES = ['el' => 'Greek', 'en' => 'English', 'fr' => 'French', 'de' => 'German', 'es' => 'Spanish', 'it' => 'Italian', 'nl' => 'Dutch', 'ar' => 'Arabic', 'sq' => 'Albanian', 'ru' => 'Russian', 'tr' => 'Turkish'];
 
     private const CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 
-    protected $fillable = ['birth_year', 'gender', 'language', 'country', 'city'];
+    protected $fillable = ['birth_year', 'gender', 'language', 'country'];
 
     protected $casts = [
         'birth_year' => 'integer',
@@ -28,7 +29,10 @@ class MemberProfile extends Model
         static::creating(fn (MemberProfile $profile) => $profile->member_ref ??= (string) Str::uuid());
     }
 
-    /** Parla is for adults only. With just a year, count the youngest possible age. */
+    /**
+     * Parla is for adults only. With just a year, count the youngest possible age.
+     * Where they live is only the country, never a town.
+     */
     public static function rules(): array
     {
         $year = (int) now()->year;
@@ -38,7 +42,6 @@ class MemberProfile extends Model
             'gender' => ['required', Rule::in(array_keys(self::GENDERS))],
             'language' => ['required', Rule::in(array_keys(self::LANGUAGES))],
             'country' => ['nullable', 'string', 'size:2', 'alpha'],
-            'city' => ['nullable', 'string', 'max:80'],
         ];
     }
 

@@ -8,7 +8,7 @@ A member is premium while they have a subscription that is `active` and not past
 
 ## Profile and age
 
-Year of birth, gender, language, country, city. Adults only: with just a year, the youngest possible age is counted, so some people who have just turned 18 must wait until next year.
+Year of birth, gender (male or female), language and country. Where people live is kept only as the country, never a town. Adults only: with just a year, the youngest possible age is counted, so some people who have just turned 18 must wait until next year.
 
 ## App API
 
@@ -16,7 +16,7 @@ Year of birth, gender, language, country, city. Adults only: with just a year, t
 |---|---|
 | `POST /api/app/activate` `code` | Exchange the one-time code from the Membership page for a token |
 | `GET /api/app/me` | Premium state and profile |
-| `PUT /api/app/profile` | `birth_year`, `gender` (male, female, other), `language`, `country`, `city` |
+| `PUT /api/app/profile` | `birth_year`, `gender` (male, female), `language`, `country` |
 | `POST /api/app/pass` | 15-minute member pass for anyone with a complete profile; it says whether they are premium (experts in communities need not be) |
 | `POST /api/app/sign-out` | End this phone's sign-in |
 

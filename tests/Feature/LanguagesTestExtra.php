@@ -25,7 +25,6 @@ class LanguagesTestExtra
         'That is not possible at the moment. Please try again later.',
         'Male',
         'Female',
-        'Other',
         'Premium Monthly',
         'Premium Yearly',
         'Billed month by month.',

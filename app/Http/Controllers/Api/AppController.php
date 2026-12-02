@@ -83,7 +83,7 @@ class AppController extends Controller
             'premium' => (bool) $subscription,
             'premium_until' => $subscription?->ends_at?->toIso8601String(),
             'profile_complete' => (bool) $profile?->isComplete(),
-            'profile' => $profile?->only(['birth_year', 'gender', 'language', 'country', 'city']),
+            'profile' => $profile?->only(['birth_year', 'gender', 'language', 'country']),
         ];
     }
 }
