@@ -2,7 +2,7 @@
 @section('title', __('Guides — Parla.gr'))
 
 @section('content')
-<div class="bg-gradient-to-b from-white to-emerald-300">
+<div class="">
 
     {{-- HERO --}}
     <section class="max-w-7xl mx-auto px-6 pt-4 pb-12">

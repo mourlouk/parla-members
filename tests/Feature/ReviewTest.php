@@ -69,7 +69,7 @@ class ReviewTest extends TestCase
 
             foreach (array_unique($links[1]) as $path) {
                 $path = $path ?: '/';
-                if (preg_match('/^\/(favicon|build)/', $path)) {
+                if (preg_match('/^\/(favicon|build|css)/', $path)) {
                     continue;
                 }
                 $status = $this->get($path)->getStatusCode();

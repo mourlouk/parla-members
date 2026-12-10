@@ -1,81 +1,52 @@
 @extends('layouts.common')
+@section('full', true)
+@section('card', true)
+
+@section('door')
+    <h1>{{ __('Welcome back') }}</h1>
+    <p>{{ __('Log in to manage your Premium membership and billing details.') }}</p>
+@endsection
 
 @section('content')
-<div class="bg-gradient-to-b from-white to-emerald-300">
-    <section class="max-w-7xl mx-auto px-6 pt-24 pb-20">
-        <div class="max-w-md mx-auto">
-            <div class="text-center">
-                <h1 class="text-3xl font-bold text-gray-900">{{ __('Welcome back') }}</h1>
-                <p class="mt-2 text-sm text-gray-600">
-                    {{ __('Log in to manage your Premium membership and billing details.') }}
-                </p>
-            </div>
-
-            {{-- Card --}}
-            <div class="mt-8 rounded-2xl bg-white p-6 shadow-sm border border-gray-100">
-                @if ($errors->any())
-                    <div class="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">
-                        <div class="font-semibold">{{ __('Please fix the following:') }}</div>
-                        <ul class="mt-2 list-disc pl-5">
-                            @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
-                    </div>
-                @endif
-
-                @if(session('status'))
-                    <p class="mb-3 rounded-lg bg-green-50 p-3 text-sm text-green-800">{{ session('status') }}</p>
-                @endif
-                <form method="POST" action="{{ route('login.submit') }}" class="space-y-4">
-                    @csrf
-
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700">{{ __('Email') }}</label>
-                        <input type="email"
-                               name="email"
-                               value="{{ old('email') }}"
-                               autocomplete="email"
-                               required
-                               class="mt-1 w-full rounded-lg border-gray-300 focus:border-indigo-500 focus:ring-indigo-500">
-                    </div>
-
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700">{{ __('Password') }}</label>
-                        <input type="password"
-                               name="password"
-                               autocomplete="current-password"
-                               required
-                               class="mt-1 w-full rounded-lg border-gray-300 focus:border-indigo-500 focus:ring-indigo-500">
-                    </div>
-
-                    <div class="flex items-center justify-between">
-                        <label class="inline-flex items-center gap-2 text-sm text-gray-600">
-                            <input type="checkbox"
-                                   name="remember"
-                                   value="1"
-                                   class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
-                            {{ __('Remember me') }}
-                        </label>
-
-                        <a href="{{ route('password.request') }}" class="text-sm text-indigo-700 hover:underline">{{ __('Forgot password?') }}</a>
-                    </div>
-
-                    <button type="submit"
-                            class="w-full inline-flex justify-center rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 shadow">
-                        {{ __('Log in') }}
-                    </button>
-                </form>
-
-                <div class="mt-6 text-center text-sm text-gray-600">
-                    {!! App\Support\Languages::tags(__('Not a member yet? <1> Sign up for Premium </1>'), ['<a href="'.e(route('register')).'" class="font-semibold text-indigo-600 hover:text-indigo-700">']) !!}
+<section class="section" style="padding-top: 0">
+    <div class="wrap" style="max-width: 32rem">
+        <div class="card-form lifted">
+            @if ($errors->any())
+                <div class="notice bad" style="margin-bottom: 1.2rem">
+                    <strong>{{ __('Please fix the following:') }}</strong>
+                    <ul class="list-disc pl-5 mt-1">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
                 </div>
-            </div>
+            @endif
+            @if(session('status'))
+                <p class="notice" style="margin-bottom: 1.2rem">{{ session('status') }}</p>
+            @endif
 
-            <div class="mt-6 text-center text-xs text-gray-500">
-                {{ __('Anonymous by design · Voice only · Secure payments') }}
-            </div>
+            <form method="POST" action="{{ route('login.submit') }}" class="form">
+                @csrf
+                <label>{{ __('Email') }}
+                    <input type="email" name="email" value="{{ old('email') }}" autocomplete="email" required>
+                </label>
+                <label>{{ __('Password') }}
+                    <input type="password" name="password" autocomplete="current-password" required>
+                </label>
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <label class="check">
+                        <input type="checkbox" name="remember" value="1"> {{ __('Remember me') }}
+                    </label>
+                    <a href="{{ route('password.request') }}">{{ __('Forgot password?') }}</a>
+                </div>
+                <button type="submit" class="button">{{ __('Log in') }}</button>
+            </form>
+
+            <p class="fine" style="margin-top: 1.4rem; text-align: center">
+                {!! App\Support\Languages::tags(__('Not a member yet? <1> Sign up for Premium </1>'), ['<a href="'.e(route('register')).'" class="font-semibold">']) !!}
+            </p>
         </div>
-    </section>
-</div>
+        <p class="below"><span>{{ __('No real name') }}</span><span>{{ __('Voice only') }}</span><span>{{ __('Payment through 2Checkout') }}</span></p>
+    </div>
+</section>
 @endsection

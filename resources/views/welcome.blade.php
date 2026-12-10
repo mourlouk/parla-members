@@ -1,119 +1,77 @@
 @extends('layouts.common')
+@section('full', true)
+
+@php
+    use App\Support\Premium;
+    $price = Premium::monthlyPrice();
+@endphp
 
 @section('content')
-<div class="bg-gradient-to-b from-white to-emerald-300">
-
-    {{-- HERO --}}
-    <section class="max-w-7xl mx-auto px-6 pt-24 pb-20 text-center">
-        <h1 class="text-4xl md:text-5xl font-bold text-gray-900">
-            {{ __('Talk Freely. Be Heard. Go Premium.') }}
-        </h1>
-
-        <p class="mt-6 text-lg text-gray-600 max-w-2xl mx-auto">
-            {{ __('Parla is an anonymous voice-chat experience. Premium gives you :value.', ['value' => \App\Support\Premium::summary()]) }}
-        </p>
-
-        <div class="mt-10 flex justify-center gap-4">
-            <a href="{{ route('register') }}"
-               class="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-6 py-3 text-base font-semibold text-white hover:bg-indigo-700 shadow">
-                {{ __('Sign up for Premium') }}
-            </a>
-
-            <a href="{{ route('login') }}"
-               class="inline-flex items-center justify-center rounded-lg border border-gray-300 bg-white px-6 py-3 text-base font-semibold text-gray-700 hover:bg-gray-50">
-                {{ __('Log in') }}
-            </a>
+<section class="hero">
+    <div class="wrap">
+        <h1>{{ __('For when you’d like to stay a little longer.') }}</h1>
+        <p>{{ __('Talking on Parla is free. Premium gives you :value, and it keeps Parla going for everyone else.', ['value' => Premium::summary()]) }}</p>
+        <div class="buttons">
+            @auth
+                <a class="button lamp" href="{{ route('membership.profile') }}">{{ __('Your membership') }}</a>
+            @else
+                <a class="button lamp" href="{{ route('register') }}">{{ __('Become premium') }}</a>
+                <a class="button quiet" href="{{ route('login') }}">{{ __('I already have an account') }}</a>
+            @endauth
         </div>
-    </section>
+        <p class="note">{{ __('You pay once. Nothing renews by itself. For adults, 18 and over.') }}</p>
+    </div>
+    @include('partials.scene')
+</section>
 
-    {{-- BENEFITS --}}
-    <section class="max-w-7xl mx-auto px-6 pb-20">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            @foreach(\App\Support\Premium::benefits() as $benefit)
-                <div class="rounded-xl bg-white p-6 shadow-sm">
-                    <h3 class="text-lg font-semibold text-gray-900">{{ $benefit['title'] }}</h3>
-                    <p class="mt-2 text-sm text-gray-600">{{ $benefit['text'] }}</p>
-                </div>
-            @endforeach
+<section class="section">
+    <div class="wrap two top-aligned">
+        <div class="stack">
+            <h2>{{ __('What premium adds') }}</h2>
+            <ul class="points">
+                @foreach (Premium::benefits() as $benefit)
+                    <li><h3>{{ $benefit['title'] }}</h3><p>{{ $benefit['text'] }}</p></li>
+                @endforeach
+            </ul>
         </div>
-    </section>
-
-    {{-- HOW IT WORKS --}}
-    <section class="max-w-7xl mx-auto px-6 pb-20">
-        <h2 class="text-2xl font-bold text-center text-gray-900">
-            {{ __('How Parla Premium Works') }}
-        </h2>
-
-        <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-            <div>
-                <div class="inline-flex items-center justify-center
-                    bg-[#DDF7EC] text-[#1F7A5A]
-                    font-bold text-xl
-                    rounded-xl
-                    px-4 py-2">1</div>
-                <h4 class="mt-2 font-semibold text-gray-900">{{ __('Create an account') }}</h4>
-                <p class="mt-1 text-sm text-gray-600">
-                    {{ __('Sign up in seconds. No public profile required.') }}
-                </p>
-            </div>
-
-            <div>
-                <div class="inline-flex items-center justify-center
-                    bg-[#DDF7EC] text-[#1F7A5A]
-                    font-bold text-xl
-                    rounded-xl
-                    px-4 py-2">2</div>
-                <h4 class="mt-2 font-semibold text-gray-900">{{ __('Upgrade to Premium') }}</h4>
-                <p class="mt-1 text-sm text-gray-600">
-                    {{ __('Choose a plan and pay securely via our trusted provider.') }}
-                </p>
-            </div>
-
-            <div>
-                <div class="inline-flex items-center justify-center
-                    bg-[#DDF7EC] text-[#1F7A5A]
-                    font-bold text-xl
-                    rounded-xl
-                    px-4 py-2">3</div>
-                <h4 class="mt-2 font-semibold text-gray-900">{{ __('Start talking') }}</h4>
-                <p class="mt-1 text-sm text-gray-600">
-                    {{ __('Enjoy anonymous, voice-only conversations instantly.') }}
-                </p>
-            </div>
-        </div>
-    </section>
-
-    {{-- TRUST --}}
-    <section class="rounded-xl bg-indigo-600 py-16">
-        <div class="max-w-4xl mx-auto px-6 text-center">
-            <h2 class="text-xl font-semibold text-white">
-                {{ __('Privacy-first. Anonymous by design.') }}
-            </h2>
-            <p class="mt-4 text-gray-50">
-                {{ __('No public profiles. No conversation history. Secure payments handled via our trusted payment partner.') }}
+        <div class="plan lit">
+            <h2>{{ __('What it costs') }}</h2>
+            <p class="price">
+                @if ($price){{ $price }} <small>{{ __('for a month') }}</small>@else<small>{{ __('You see the plans and their prices when you sign up.') }}</small>@endif
             </p>
+            <p>{{ __('You pay once for the time you want. Nothing renews by itself, so there is nothing to cancel. Payment is made through 2Checkout; we never see your card.') }}</p>
+            @guest<a class="button" href="{{ route('register') }}">{{ __('Become premium') }}</a>@endguest
         </div>
-    </section>
+    </div>
+</section>
 
-    {{-- FINAL CTA --}}
-    <section class="max-w-7xl mx-auto px-6 py-20 text-center">
-        <h2 class="text-3xl font-bold text-gray-900">
-            {{ __('Ready to upgrade your conversations?') }}
-        </h2>
+<section class="section tint">
+    <div class="wrap">
+        <div class="section-head"><h2>{{ __('How to get it') }}</h2></div>
+        <ol class="steps">
+            <li><h3>{{ __('Make an account') }}</h3><p>{{ __('Here, with your email. It takes a minute.') }}</p></li>
+            <li><h3>{{ __('Choose how long') }}</h3><p>{{ __('Pick a plan and pay.') }}</p></li>
+            <li><h3>{{ __('Link your phone') }}</h3><p>{{ __('Ask for an app code on your membership page and type it in the app, under Membership.') }}</p></li>
+        </ol>
+    </div>
+</section>
 
-        <div class="mt-8 flex justify-center gap-4">
-            <a href="{{ route('register') }}"
-               class="rounded-lg bg-indigo-600 px-6 py-3 text-base font-semibold text-white hover:bg-indigo-700 shadow">
-                {{ __('Sign up now') }}
-            </a>
+<section class="section night">
+    <div class="wrap stack narrow">
+        <h2>{{ __('Your account stays apart from your calls.') }}</h2>
+        <p>{{ __('The person you talk with never sees your email or payment details. There is no public profile and no conversation history.') }}</p>
+    </div>
+</section>
 
-            <a href="{{ route('login') }}"
-               class="rounded-lg border border-gray-300 bg-white px-6 py-3 text-base font-semibold text-gray-700 hover:bg-gray-50">
-                {{ __('Log in') }}
-            </a>
-        </div>
-    </section>
-
-</div>
+<section class="section end">
+    <div class="wrap">
+        <h2>{{ __('Somebody is still up, and would like to talk.') }}</h2>
+        <p>{{ __('Make your account, and the next conversation can last a little longer.') }}</p>
+        @auth
+            <a class="button" href="{{ config('parla.sites.app') }}">{{ __('Find someone to talk to') }}</a>
+        @else
+            <a class="button" href="{{ route('register') }}">{{ __('Become premium') }}</a>
+        @endauth
+    </div>
+</section>
 @endsection
-

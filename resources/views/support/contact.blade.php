@@ -2,7 +2,7 @@
 @section('title', __('Contact — Parla.gr'))
 
 @section('content')
-<section class="relative overflow-hidden bg-gradient-to-b from-white to-emerald-300">
+<section class="relative overflow-hidden">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
 
         {{-- Header --}}

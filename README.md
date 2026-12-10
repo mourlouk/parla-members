@@ -31,3 +31,13 @@ Pages, form messages, emails to members and the app API are in Greek and English
 - In scripts use `@js(__('Text'))`; `@json` breaks on commas.
 - Numbers of things: `trans_choice(':count day|:count days', $n)`. Dates: `translatedFormat()`.
 - A text that is not written out in the code (a status from the database, a config list) goes in `tests/Feature/LanguagesTestExtra.php`. `LanguagesTest` fails when a text has no Greek.
+
+## Look
+
+The site wears the parla.gr look: evening colours, Alegreya and Commissioner, the same header and footer.
+
+- `public/css/parla.css` is a copy of the main site's; copy it again when that one changes. `public/css/microsite.css` holds what only the microsites need and is the same in parla-members, parla-communities and parla-ads, like `partials/theme`, `partials/footer`, `partials/consent` and `partials/language`.
+- Older pages still use Tailwind classes. `partials/theme` maps Tailwind's colours onto the evening palette (indigo and emerald become violet, grey becomes the warm grey), so they match without being rewritten.
+- A page can open with the dark header band by filling `@section('door')`; `@section('card')` lets a form card overlap it.
+- The pictures are inline SVG and move gently (`partials/scene` or `partials/circle`); they stand still for visitors who ask for less motion.
+- The header and footer link to the other sites through `config('parla.sites')` (`PARLA_MAIN_URL`, `PARLA_TALK_URL`, `PARLA_MEMBERS_SITE_URL`, `PARLA_COMMUNITIES_SITE_URL`, `PARLA_ADS_URL`).
