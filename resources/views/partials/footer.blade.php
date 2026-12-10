@@ -18,7 +18,7 @@
                     <li><a href="{{ $sites['app'] }}">{{ __('The voice app') }}</a></li>
                     <li><a href="{{ $sites['members'] }}">{{ __('Your membership') }}</a></li>
                     <li><a href="{{ $sites['communities'] }}">{{ __('Community site') }}</a></li>
-                    <li><a href="{{ $main }}/donate">{{ __('Donations') }}</a></li>
+                    <li><a href="{{ $main }}/sponsor">{{ __('Sponsorship') }}</a></li>
                     <li><a href="{{ $sites['ads'] }}">{{ __('Advertising site') }}</a></li>
                 </ul>
             </div>
