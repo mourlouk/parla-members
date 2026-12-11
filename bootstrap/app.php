@@ -14,6 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->append(\App\Http\Middleware\StrictTransportSecurity::class); // HTTPS only, for browsers
         $middleware->encryptCookies(except: ['parla_language']); // shared by the Parla sites
         $middleware->web(append: [SetLanguage::class]);
         $middleware->api(append: [SetApiLanguage::class]);
